@@ -1,0 +1,309 @@
+[
+    {
+        "id": 1,
+        "name": "BABY SWEETS",
+        "price": 50,
+        "image": "./images/Baby Sweets.jpg",
+        "category": "Laddu",
+        "stock": 20,
+        "unit": "KG"
+    },
+    {
+        "id": 2,
+        "name": "BURINDA",
+        "price": 20,
+        "image": "./images/Burinda Laddu.jpg",
+        "category": "Laddu",
+        "stock": 15,
+        "unit": "KG"
+    },
+    {
+        "id": 3,
+        "name": "CHAM CHAM",
+        "price": 70,
+        "image": "./images/Chomchom.jpg",
+        "category": "Milk Sweet",
+        "stock": 10,
+        "unit": "KG"
+    },
+    {
+        "id": 4,
+        "name": "CREAM JAM",
+        "price": 60,
+        "image": "./images/Cream Jam.jpg",
+        "category": "Cham Cham",
+        "stock": 12,
+        "unit": "KG"
+    },
+    {
+        "id": 5,
+        "name": "ROSOGOLLA",
+        "price": 50,
+        "image": "./images/Rosh gollaa.jpg",
+        "category": "Milk Sweet",
+        "stock": 25,
+        "unit": "KG"
+    },
+    {
+        "id": 6,
+        "name": "KOMOLA VOG",
+        "price": 50,
+        "image": "./images/Komolavog.jpg",
+        "category": "Vog",
+        "stock": 18,
+        "unit": "KG"
+    },
+    {
+        "id": 7,
+        "name": "Colors",
+        "price": 50,
+        "image": "/images/Different colour.jpg",
+        "category": "Cham Cham",
+        "stock": 14,
+        "unit": "KG"
+    },
+    {
+        "id": 8,
+        "name": "GOLAP JAM",
+        "price": 50,
+        "image": "/images/Golap Jam.jpg",
+        "category": "Jam",
+        "stock": 20,
+        "unit": "KG"
+    },
+    {
+        "id": 9,
+        "name": "KALO JAM",
+        "price": 50,
+        "image": "/images/Kalojam.jpg",
+        "category": "Jam",
+        "stock": 22,
+        "unit": "KG"
+    },
+    {
+        "id": 10,
+        "name": "DRAGON SWEET",
+        "price": 60,
+        "image": "/images/Dragon Sweets.jpg",
+        "category": "Milk Sweet",
+        "stock": 8,
+        "unit": "KG"
+    },
+    {
+        "id": 11,
+        "name": "IRANI VOG",
+        "price": 60,
+        "image": "/images/Irani vog.jpg",
+        "category": "Cham Cham",
+        "stock": 10,
+        "unit": "KG"
+    },
+    {
+        "id": 12,
+        "name": "KASHMERI CHAM CHAM",
+        "price": 60,
+        "image": "/images/Kashmiri Chomchom.jpg",
+        "category": "Vog",
+        "stock": 15,
+        "unit": "KG"
+    },
+    {
+        "id": 13,
+        "name": "KOKRA JAM",
+        "price": 50,
+        "image": "/images/Kokrajam.jpg",
+        "category": "Mix",
+        "stock": 30,
+        "unit": "KG"
+    },
+    {
+        "id": 14,
+        "name": "Lal Mohon",
+        "price": 50,
+        "image": "/images/Lalmohon.jpg",
+        "category": "Jam",
+        "stock": 12,
+        "unit": "KG"
+    },
+    {
+        "id": 15,
+        "name": "Lot Chomchom.jpg",
+        "price": 60,
+        "image": "/images/Lot Chomchom.jpg",
+        "category": "Cham Cham",
+        "stock": 10,
+        "unit": "KG"
+    },
+    {
+        "id": 16,
+        "name": "MALAI CHOP",
+        "price": 60,
+        "image": "/images/Malai Chop.jpg",
+        "category": "Jam",
+        "stock": 14,
+        "unit": "KG"
+    },
+    {
+        "id": 17,
+        "name": "MAWA BALUSHAI.jpg",
+        "price": 60,
+        "image": "/images/Mawa Balushai.jpg",
+        "category": "Premium",
+        "stock": 5,
+        "unit": "KG"
+    },
+    {
+        "id": 18,
+        "name": "MIHIDANA TILER LADDU",
+        "price": 60,
+        "image": "/images/Mihidana Tiler Laddu.jpg",
+        "category": "Vog",
+        "stock": 9,
+        "unit": "KG"
+    },
+    {
+        "id": 19,
+        "name": "MUKTA VOG",
+        "price": 60,
+        "image": "/images/Muktavog.jpg",
+        "category": "Vog",
+        "stock": 11,
+        "unit": "KG"
+    },
+    {
+        "id": 20,
+        "name": "MURULI",
+        "price": 60,
+        "image": "/images/Muruli.jpg",
+        "category": "Jam",
+        "stock": 13,
+        "unit": "KG"
+    },
+    {
+        "id": 21,
+        "name": "NARKELI LADDU",
+        "price": 70,
+        "image": "/images/Narkeli Laddu.jpg",
+        "category": "Jam",
+        "stock": 10,
+        "unit": "KG"
+    },
+    {
+        "id": 22,
+        "name": "PESTI SWEET",
+        "price": 80,
+        "image": "/images/Pesti Sweet.jpg",
+        "category": "Premium",
+        "stock": 6,
+        "unit": "KG"
+    },
+    {
+        "id": 23,
+        "name": "POTOL VOG",
+        "price": 80,
+        "image": "/images/Potol vog.jpg",
+        "category": "Milk Sweet",
+        "stock": 12,
+        "unit": "KG"
+    },
+    {
+        "id": 24,
+        "name": "RESHMI JILAPI",
+        "price": 50,
+        "image": "/images/Reshmi Jilapi.jpg",
+        "category": "Dry Sweet",
+        "stock": 20,
+        "unit": "KG"
+    },
+    {
+        "id": 25,
+        "name": "ROSH GOLLA",
+        "price": 70,
+        "image": "/images/Rosh golla.jpg",
+        "category": "Milk Sweet",
+        "stock": 8,
+        "unit": "KG"
+    },
+    {
+        "id": 26,
+        "name": "SANA BALUSAI",
+        "price": 40,
+        "image": "/images/Sanabalusai.jpg",
+        "category": "Dry Sweet",
+        "stock": 15,
+        "unit": "KG"
+    },
+    {
+        "id": 27,
+        "name": "SHAHI JILAPI",
+        "price": 100,
+        "image": "/images/Shahi Jilapi.jpg",
+        "category": "Premium",
+        "stock": 5,
+        "unit": "KG"
+    },
+    {
+        "id": 28,
+        "name": "SHOR MALAI",
+        "price": 40,
+        "image": "/images/Shor Malai.jpg",
+        "category": "Dry Sweet",
+        "stock": 18,
+        "unit": "KG"
+    },
+    {
+        "id": 29,
+        "name": "SP LADDU",
+        "price": 30,
+        "image": "/images/Sp LadduU.jpg",
+        "category": "Dry Sweet",
+        "stock": 40,
+        "unit": "KG"
+    },
+    {
+        "id": 30,
+        "name": "SPECIAL CHOM CHOM",
+        "price": 35,
+        "image": "/images/Special Chomchom.jpg",
+        "category": "Dry Sweet",
+        "stock": 25,
+        "unit": "KG"
+    },
+    {
+        "id": 31,
+        "name": "SPECIAL RAJVOG",
+        "price": 55,
+        "image": "/images/Special Rajvog.jpg",
+        "category": "Milk Sweet",
+        "stock": 15,
+        "unit": "KG"
+    },
+    {
+        "id": 32,
+        "name": "SPONGE MISTI",
+        "price": 65,
+        "image": "/images/Sponge Misti.jpg",
+        "category": "Vog",
+        "stock": 10,
+        "unit": "KG"
+    },
+    {
+        "id": 33,
+        "name": "TOK DODHI",
+        "price": 60,
+        "image": "/images/Tok dodhi.jpg",
+        "category": "Milk Sweet",
+        "stock": 20,
+        "unit": "KG"
+    },
+    {
+        "id": 34,
+        "name": "YOGURT",
+        "price": 75,
+        "image": "/images/Yogurt.jpg",
+        "category": "Milk Sweet",
+        "stock": 7,
+        "unit": "KG"
+    }
+    
+]
