@@ -3,7 +3,6 @@ import { Search, Plus, Phone, MapPin, Edit2, Trash2, X, ArrowLeft, DollarSign } 
 import { Link } from 'react-router-dom';
 
 const CustomerPage = () => {
-    // ১. প্রাথমিক ডেটাতে price যোগ করা হয়েছে
     const [customers, setCustomers] = useState([
         { id: 1, name: 'VMV BUKIT BINTANG', phone: '0169285586', address: 'N/A', email: 'N/A', price: 0 },
         { id: 2, name: 'Outlet Sales', phone: 'N/A', address: 'N/A', email: 'N/A', price: 0 },
@@ -13,7 +12,6 @@ const CustomerPage = () => {
 
     const [searchTerm, setSearchTerm] = useState('');
     const [showAddModal, setShowAddModal] = useState(false);
-    // ২. newCustomer স্টেটে price যোগ করা হয়েছে
     const [newCustomer, setNewCustomer] = useState({ name: '', phone: '', address: '', email: '', price: '' });
 
     const filteredCustomers = customers.filter(customer =>
@@ -130,7 +128,6 @@ const CustomerPage = () => {
                                 <div className="text-sm text-slate-600 flex items-center gap-2">
                                     <MapPin size={14} className='text-slate-400' /> {customer.address}
                                 </div>
-                                {/* ৬. মোবাইল ভিউতে প্রাইস */}
                                 <div className="text-sm font-semibold text-violet-700 flex items-center gap-2 pt-1">
                                     <DollarSign size={14} /> Price: ৳{customer.price.toFixed(2)}
                                 </div>

@@ -161,7 +161,6 @@ const MobilePOS = () => {
                                         src={product.image}
                                         alt={product.name}
                                         className="w-full h-full object-cover"
-                                        // সমস্যা সমাধান ১: লোকাল 'no image.png' ব্যবহার করা হয়েছে
                                         onError={(e) => { e.target.src = '/images/no image.png'; }}
                                     />
                                     {quantityInCart > 0 && (
