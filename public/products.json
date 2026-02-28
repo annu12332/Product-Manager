@@ -6,7 +6,8 @@
         "image": "./images/Baby Sweets.jpg",
         "category": "Laddu",
         "stock": 20,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 2,
@@ -15,7 +16,8 @@
         "image": "./images/Burinda Laddu.jpg",
         "category": "Laddu",
         "stock": 15,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 3,
@@ -24,7 +26,8 @@
         "image": "./images/Chomchom.jpg",
         "category": "Milk Sweet",
         "stock": 10,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 4,
@@ -33,7 +36,8 @@
         "image": "./images/Cream Jam.jpg",
         "category": "Cham Cham",
         "stock": 12,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 5,
@@ -42,7 +46,8 @@
         "image": "./images/Rosh gollaa.jpg",
         "category": "Milk Sweet",
         "stock": 25,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 6,
@@ -51,7 +56,8 @@
         "image": "./images/Komolavog.jpg",
         "category": "Vog",
         "stock": 18,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 7,
@@ -60,7 +66,8 @@
         "image": "/images/Different colour.jpg",
         "category": "Cham Cham",
         "stock": 14,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 8,
@@ -69,7 +76,8 @@
         "image": "/images/Golap Jam.jpg",
         "category": "Jam",
         "stock": 20,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 9,
@@ -78,7 +86,8 @@
         "image": "/images/Kalojam.jpg",
         "category": "Jam",
         "stock": 22,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 10,
@@ -87,7 +96,8 @@
         "image": "/images/Dragon Sweets.jpg",
         "category": "Milk Sweet",
         "stock": 8,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 11,
@@ -96,7 +106,8 @@
         "image": "/images/Irani vog.jpg",
         "category": "Cham Cham",
         "stock": 10,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 12,
@@ -105,7 +116,8 @@
         "image": "/images/Kashmiri Chomchom.jpg",
         "category": "Vog",
         "stock": 15,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 13,
@@ -114,7 +126,8 @@
         "image": "/images/Kokrajam.jpg",
         "category": "Mix",
         "stock": 30,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 14,
@@ -123,7 +136,8 @@
         "image": "/images/Lalmohon.jpg",
         "category": "Jam",
         "stock": 12,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 15,
@@ -132,7 +146,8 @@
         "image": "/images/Lot Chomchom.jpg",
         "category": "Cham Cham",
         "stock": 10,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 16,
@@ -141,7 +156,8 @@
         "image": "/images/Malai Chop.jpg",
         "category": "Jam",
         "stock": 14,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 17,
@@ -150,7 +166,8 @@
         "image": "/images/Mawa Balushai.jpg",
         "category": "Premium",
         "stock": 5,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 18,
@@ -159,7 +176,8 @@
         "image": "/images/Mihidana Tiler Laddu.jpg",
         "category": "Vog",
         "stock": 9,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 19,
@@ -168,7 +186,8 @@
         "image": "/images/Muktavog.jpg",
         "category": "Vog",
         "stock": 11,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 20,
@@ -177,7 +196,8 @@
         "image": "/images/Muruli.jpg",
         "category": "Jam",
         "stock": 13,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 21,
@@ -186,7 +206,8 @@
         "image": "/images/Narkeli Laddu.jpg",
         "category": "Jam",
         "stock": 10,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 22,
@@ -195,7 +216,8 @@
         "image": "/images/Pesti Sweet.jpg",
         "category": "Premium",
         "stock": 6,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 23,
@@ -204,7 +226,8 @@
         "image": "/images/Potol vog.jpg",
         "category": "Milk Sweet",
         "stock": 12,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 24,
@@ -213,7 +236,8 @@
         "image": "/images/Reshmi Jilapi.jpg",
         "category": "Dry Sweet",
         "stock": 20,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 25,
@@ -222,7 +246,8 @@
         "image": "/images/Rosh golla.jpg",
         "category": "Milk Sweet",
         "stock": 8,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 26,
@@ -231,7 +256,8 @@
         "image": "/images/Sanabalusai.jpg",
         "category": "Dry Sweet",
         "stock": 15,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 27,
@@ -240,7 +266,8 @@
         "image": "/images/Shahi Jilapi.jpg",
         "category": "Premium",
         "stock": 5,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 28,
@@ -249,16 +276,18 @@
         "image": "/images/Shor Malai.jpg",
         "category": "Dry Sweet",
         "stock": 18,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 29,
         "name": "SP LADDU",
         "price": 30,
-        "image": "/images/Sp LadduU.jpg",
+        "image": "/images/Sp Ladduu.jpg",
         "category": "Dry Sweet",
         "stock": 40,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 30,
@@ -267,7 +296,8 @@
         "image": "/images/Special Chomchom.jpg",
         "category": "Dry Sweet",
         "stock": 25,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 31,
@@ -276,7 +306,8 @@
         "image": "/images/Special Rajvog.jpg",
         "category": "Milk Sweet",
         "stock": 15,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 32,
@@ -285,7 +316,8 @@
         "image": "/images/Sponge Misti.jpg",
         "category": "Vog",
         "stock": 10,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 33,
@@ -294,7 +326,8 @@
         "image": "/images/Tok dodhi.jpg",
         "category": "Milk Sweet",
         "stock": 20,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     },
     {
         "id": 34,
@@ -303,7 +336,7 @@
         "image": "/images/Yogurt.jpg",
         "category": "Milk Sweet",
         "stock": 7,
-        "unit": "KG"
+        "unit": "KG",
+        "weight": 1
     }
-    
 ]

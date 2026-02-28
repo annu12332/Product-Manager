@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Search, ShoppingCart, Plus, Minus, Tag, Trash2, X, Users } from 'lucide-react';
+import { Search, ShoppingCart, Plus, Minus, Trash2, X, Users, Weight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import productData from '../public/products.json';
 
@@ -28,7 +28,8 @@ const MobilePOS = () => {
                     item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
                 );
             } else {
-                return [...prevCart, { ...product, quantity: 1 }];
+                // পণ্যের ডেটাতে weight আছে ধরে নেওয়া হয়েছে। না থাকলে ০ ধরা হবে।
+                return [...prevCart, { ...product, quantity: 1, weight: product.weight || 0 }];
             }
         });
     };
@@ -53,6 +54,11 @@ const MobilePOS = () => {
         setCart([]);
     };
 
+   
+    const totalWeight = useMemo(() => {
+        return cart.reduce((sum, item) => sum + (item.weight * item.quantity), 0);
+    }, [cart]);
+
     const subtotal = useMemo(() => {
         return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
     }, [cart]);
@@ -73,7 +79,7 @@ const MobilePOS = () => {
             <div className="sticky top-0 z-20 bg-white/95 backdrop-blur-sm shadow-sm border-b border-slate-100">
                 <div className="p-4 pb-2 flex items-center justify-between">
                     <h1 className="text-xl font-black text-slate-950 tracking-wider">
-                        SWEET<span className="text-violet-600">CORNER</span>
+                        MIXED<span className="text-violet-600"> SWEETS</span>
                     </h1>
 
                     <div className='flex gap-2 items-center'>
@@ -123,16 +129,16 @@ const MobilePOS = () => {
                 </div>
             </div>
 
-            {/* Product Grid with Padding on sides for large screens */}
+            {/* Product Grid */}
             <div className="p-3 sm:px-6 md:px-10 lg:px-20 xl:px-32">
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
                     {filteredProducts.length > 0 ? (
                         filteredProducts.map((product) => (
                             <div
                                 key={product.id}
                                 className="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm flex flex-col hover:border-violet-200 transition-all duration-300 hover:shadow-lg hover:shadow-violet-100/50"
                             >
-                                <div className="relative h-28 bg-slate-100">
+                                <div className="relative h-20 sm:h-28 bg-slate-100">
                                     <img
                                         src={product.image}
                                         alt={product.name}
@@ -141,20 +147,20 @@ const MobilePOS = () => {
                                     />
                                 </div>
 
-                                <div className="p-3 flex-grow flex flex-col justify-between">
+                                <div className="p-2 sm:p-3 flex-grow flex flex-col justify-between">
                                     <div>
-                                        <h3 className="font-bold text-slate-900 text-xs leading-tight uppercase truncate">
+                                        <h3 className="font-bold text-slate-900 text-[10px] sm:text-xs leading-tight uppercase truncate">
                                             {product.name}
                                         </h3>
                                     </div>
 
-                                    <div className="mt-3 flex flex-col items-center gap-1.5">
-                                        <span className="text-violet-600 font-extrabold text-sm">৳{product.price}</span>
+                                    <div className="mt-2 sm:mt-3 flex flex-col items-center gap-1">
+                                        <span className="text-violet-600 font-extrabold text-xs sm:text-sm">৳{product.price}</span>
                                         <button
                                             onClick={() => addToCart(product)}
-                                            className="w-full bg-slate-800 text-white p-2 rounded-lg shadow-sm active:bg-slate-950 transition-colors flex justify-center font-bold text-xs"
+                                            className="w-full bg-slate-800 text-white p-1.5 sm:p-2 rounded-lg shadow-sm active:bg-slate-950 transition-colors flex justify-center font-bold text-xs"
                                         >
-                                            <Plus size={16} strokeWidth={3} />
+                                            <Plus size={14} sm:size={16} strokeWidth={3} />
                                         </button>
                                     </div>
                                 </div>
@@ -168,6 +174,7 @@ const MobilePOS = () => {
                 </div>
             </div>
 
+            {/* Bottom Bar: Price & Dynamic Weight */}
             <div className="fixed bottom-0 left-0 right-0 p-4 bg-white/90 backdrop-blur-md border-t border-slate-100 shadow-[0_-10px_20px_rgba(0,0,0,0.03)] z-10">
                 <div className="max-w-7xl mx-auto flex items-center justify-between">
                     <button onClick={() => setShowCartDrawer(true)} className="flex items-center gap-3">
@@ -182,15 +189,21 @@ const MobilePOS = () => {
                         <div>
                             <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wider">Subtotal</p>
                             <p className="text-xl font-black text-slate-950">৳ {subtotal.toFixed(2)}</p>
+                            
+                            {/* ডাইনামিক ওজন প্রদর্শন */}
+                            <p className="text-xs text-violet-700 font-bold flex items-center gap-1">
+                                <Weight size={12} /> {totalWeight.toFixed(2)} kg
+                            </p>
                         </div>
                     </button>
 
-                    <button onClick={() => setShowCartDrawer(true)} className="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3.5 rounded-2xl font-black shadow-lg shadow-emerald-200 transition-all active:scale-95 tracking-wide">
+                    <button onClick={() => setShowCartDrawer(true)} className="bg-purple-700 hover:bg-purple-900 text-white px-6 py-3.5 rounded-2xl font-black shadow-lg shadow-emerald-200 transition-all active:scale-95 tracking-wide">
                         Proceed
                     </button>
                 </div>
             </div>
 
+            {/* Cart Drawer */}
             {showCartDrawer && (
                 <div className="fixed inset-0 bg-black/40 z-30 flex items-end justify-center backdrop-blur-sm" onClick={() => setShowCartDrawer(false)}>
                     <div className="bg-white border-t border-slate-100 w-full max-w-lg rounded-t-3xl p-6 h-[90vh] flex flex-col overflow-hidden animate-slide-up" onClick={(e) => e.stopPropagation()}>
@@ -219,6 +232,7 @@ const MobilePOS = () => {
                                         <div className="flex-grow">
                                             <h4 className="font-bold text-slate-900 text-sm truncate uppercase">{item.name}</h4>
                                             <p className="text-violet-600 font-extrabold text-xs">৳{item.price}</p>
+                                            <p className="text-xs text-slate-500">{item.weight} kg x {item.quantity}</p>
                                         </div>
                                         
                                         <div className="flex items-center gap-2.5 bg-white p-1 rounded-full border border-slate-100 flex-shrink-0">
@@ -241,7 +255,15 @@ const MobilePOS = () => {
                             )}
                         </div>
 
+                        {/* Cart Bottom Summary */}
                         <div className="mt-6 space-y-4 text-sm border-t border-slate-100 pt-6 flex-shrink-0">
+                            
+                            {/* weight */}
+                            <div className="flex justify-between text-slate-600 font-medium">
+                                <span className='flex items-center gap-1.5'><Weight size={16}/> Total Weight:</span>
+                                <span className="font-semibold text-slate-900">{totalWeight.toFixed(2)} KG</span>
+                            </div>
+
                             <div className="flex justify-between text-slate-600 font-medium">
                                 <span>Sub Total:</span>
                                 <span className="font-semibold text-slate-900">৳ {subtotal.toFixed(2)}</span>
@@ -265,7 +287,7 @@ const MobilePOS = () => {
 
                             <div className='grid grid-cols-2 gap-3 mt-5'>
                                 <button onClick={() => setShowCartDrawer(false)} className='w-full py-3.5 bg-slate-100 text-slate-700 rounded-2xl font-bold active:scale-95 transition hover:bg-slate-200'>Continue</button>
-                                <button className={`w-full py-3.5 text-white rounded-2xl font-black active:scale-95 transition ${cart.length > 0 ? 'bg-emerald-500 shadow-lg shadow-emerald-200' : 'bg-slate-300 cursor-not-allowed'}`} disabled={cart.length === 0}>Confirm Sale</button>
+                                <button className={`w-full py-3.5 text-white rounded-2xl font-black active:scale-95 transition ${cart.length > 0 ? 'bg-purple-700 shadow-lg shadow-purple-200' : 'bg-slate-300 cursor-not-allowed'}`} disabled={cart.length === 0}>Confirm Sale</button>
                             </div>
                         </div>
 

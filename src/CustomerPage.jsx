@@ -1,18 +1,20 @@
 import React, { useState } from 'react';
-import { Search, Plus, Phone, MapPin, Edit2, Trash2, X, ArrowLeft } from 'lucide-react';
+import { Search, Plus, Phone, MapPin, Edit2, Trash2, X, ArrowLeft, DollarSign } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const CustomerPage = () => {
+    // ১. প্রাথমিক ডেটাতে price যোগ করা হয়েছে
     const [customers, setCustomers] = useState([
-        { id: 1, name: 'VMV BUKIT BINTANG', phone: '0169285586', address: 'N/A', email: 'N/A' },
-        { id: 2, name: 'Outlet Sales', phone: 'N/A', address: 'N/A', email: 'N/A' },
-        { id: 3, name: 'Outside Sales', phone: 'N/A', address: 'N/A', email: 'N/A' },
-        { id: 4, name: 'ALI', phone: '+60174285586', address: 'N/A', email: 'ali@gmail.com' },
+        { id: 1, name: 'VMV BUKIT BINTANG', phone: '0169285586', address: 'N/A', email: 'N/A', price: 0 },
+        { id: 2, name: 'Outlet Sales', phone: 'N/A', address: 'N/A', email: 'N/A', price: 0 },
+        { id: 3, name: 'Outside Sales', phone: 'N/A', address: 'N/A', email: 'N/A', price: 0 },
+        { id: 4, name: 'ALI', phone: '+60174285586', address: 'N/A', email: 'ali@gmail.com', price: 150 },
     ]);
 
     const [searchTerm, setSearchTerm] = useState('');
     const [showAddModal, setShowAddModal] = useState(false);
-    const [newCustomer, setNewCustomer] = useState({ name: '', phone: '', address: '', email: '' });
+    // ২. newCustomer স্টেটে price যোগ করা হয়েছে
+    const [newCustomer, setNewCustomer] = useState({ name: '', phone: '', address: '', email: '', price: '' });
 
     const filteredCustomers = customers.filter(customer =>
         customer.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -28,10 +30,12 @@ const CustomerPage = () => {
             phone: newCustomer.phone.trim() === '' ? 'N/A' : newCustomer.phone,
             address: newCustomer.address.trim() === '' ? 'N/A' : newCustomer.address,
             email: newCustomer.email.trim() === '' ? 'N/A' : newCustomer.email,
+            // ৩. প্রাইস হ্যান্ডলিং
+            price: parseFloat(newCustomer.price) || 0,
         };
 
         setCustomers([...customers, customerToAdd]);
-        setNewCustomer({ name: '', phone: '', address: '', email: '' });
+        setNewCustomer({ name: '', phone: '', address: '', email: '', price: '' });
         setShowAddModal(false);
     };
 
@@ -81,6 +85,7 @@ const CustomerPage = () => {
                                     <th className="px-6 py-3 font-semibold">Phone</th>
                                     <th className="px-6 py-3 font-semibold">Address</th>
                                     <th className="px-6 py-3 font-semibold">Email</th>
+                                    <th className="px-6 py-3 font-semibold">Price</th> {/* ৪. হেডার যোগ */}
                                     <th className="px-6 py-3 text-center font-semibold">Actions</th>
                                 </tr>
                             </thead>
@@ -92,6 +97,7 @@ const CustomerPage = () => {
                                         <td className="px-6 py-3 text-slate-600">{customer.phone}</td>
                                         <td className="px-6 py-3 text-slate-600">{customer.address}</td>
                                         <td className="px-6 py-3 text-slate-600">{customer.email}</td>
+                                        <td className="px-6 py-3 font-semibold text-violet-700">৳{customer.price.toFixed(2)}</td> {/* ৫. প্রাইস প্রদর্শন */}
                                         <td className="px-6 py-3">
                                             <div className="flex justify-center gap-2">
                                                 <button className="flex items-center gap-1 px-3 py-1 text-xs text-white bg-violet-600 rounded hover:bg-violet-700 transition">
@@ -123,6 +129,10 @@ const CustomerPage = () => {
                                 </div>
                                 <div className="text-sm text-slate-600 flex items-center gap-2">
                                     <MapPin size={14} className='text-slate-400' /> {customer.address}
+                                </div>
+                                {/* ৬. মোবাইল ভিউতে প্রাইস */}
+                                <div className="text-sm font-semibold text-violet-700 flex items-center gap-2 pt-1">
+                                    <DollarSign size={14} /> Price: ৳{customer.price.toFixed(2)}
                                 </div>
                             </div>
                         ))}
@@ -179,6 +189,17 @@ const CustomerPage = () => {
                                     className="w-full p-2.5 border border-slate-300 rounded-md focus:ring-1 focus:ring-violet-500 outline-none" 
                                     value={newCustomer.email}
                                     onChange={(e) => setNewCustomer({...newCustomer, email: e.target.value})}
+                                />
+                            </div>
+                            {/* ৭. প্রাইস ইনপুট ফিল্ড */}
+                            <div>
+                                <label className="block text-sm font-medium text-slate-700 mb-1">Price</label>
+                                <input 
+                                    type="number" 
+                                    placeholder="Enter price" 
+                                    className="w-full p-2.5 border border-slate-300 rounded-md focus:ring-1 focus:ring-violet-500 outline-none" 
+                                    value={newCustomer.price}
+                                    onChange={(e) => setNewCustomer({...newCustomer, price: e.target.value})}
                                 />
                             </div>
 
