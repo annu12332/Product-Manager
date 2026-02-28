@@ -28,8 +28,20 @@ const MobilePOS = () => {
                     item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
                 );
             } else {
-                // পণ্যের ডেটাতে weight আছে ধরে নেওয়া হয়েছে। না থাকলে ০ ধরা হবে।
                 return [...prevCart, { ...product, quantity: 1, weight: product.weight || 0 }];
+            }
+        });
+    };
+
+    const decreaseFromCart = (product) => {
+        setCart((prevCart) => {
+            const existingItem = prevCart.find((item) => item.id === product.id);
+            if (existingItem && existingItem.quantity > 1) {
+                return prevCart.map((item) =>
+                    item.id === product.id ? { ...item, quantity: item.quantity - 1 } : item
+                );
+            } else {
+                return prevCart.filter((item) => item.id !== product.id);
             }
         });
     };
@@ -54,7 +66,6 @@ const MobilePOS = () => {
         setCart([]);
     };
 
-   
     const totalWeight = useMemo(() => {
         return cart.reduce((sum, item) => sum + (item.weight * item.quantity), 0);
     }, [cart]);
@@ -72,6 +83,11 @@ const MobilePOS = () => {
     const totalItemsInCart = useMemo(() => {
         return cart.reduce((sum, item) => sum + item.quantity, 0);
     }, [cart]);
+
+    const getProductQuantity = (productId) => {
+        const item = cart.find(item => item.id === productId);
+        return item ? item.quantity : 0;
+    };
 
     return (
         <div className="bg-slate-50 min-h-screen pb-24 font-sans text-slate-900">
@@ -133,7 +149,9 @@ const MobilePOS = () => {
             <div className="p-3 sm:px-6 md:px-10 lg:px-20 xl:px-32">
                 <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
                     {filteredProducts.length > 0 ? (
-                        filteredProducts.map((product) => (
+                        filteredProducts.map((product) => {
+                            const quantityInCart = getProductQuantity(product.id);
+                            return (
                             <div
                                 key={product.id}
                                 className="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm flex flex-col hover:border-violet-200 transition-all duration-300 hover:shadow-lg hover:shadow-violet-100/50"
@@ -143,8 +161,14 @@ const MobilePOS = () => {
                                         src={product.image}
                                         alt={product.name}
                                         className="w-full h-full object-cover"
-                                        onError={(e) => { e.target.src = 'https://via.placeholder.com/150?text=No+Image'; }}
+                                        // সমস্যা সমাধান ১: লোকাল 'no image.png' ব্যবহার করা হয়েছে
+                                        onError={(e) => { e.target.src = '/images/no image.png'; }}
                                     />
+                                    {quantityInCart > 0 && (
+                                        <span className="absolute top-2 right-2 bg-violet-600 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full">
+                                            {quantityInCart}
+                                        </span>
+                                    )}
                                 </div>
 
                                 <div className="p-2 sm:p-3 flex-grow flex flex-col justify-between">
@@ -154,18 +178,28 @@ const MobilePOS = () => {
                                         </h3>
                                     </div>
 
-                                    <div className="mt-2 sm:mt-3 flex flex-col items-center gap-1">
+                                    <div className="mt-2 sm:mt-3 flex flex-col items-center gap-2">
                                         <span className="text-violet-600 font-extrabold text-xs sm:text-sm">৳{product.price}</span>
-                                        <button
-                                            onClick={() => addToCart(product)}
-                                            className="w-full bg-slate-800 text-white p-1.5 sm:p-2 rounded-lg shadow-sm active:bg-slate-950 transition-colors flex justify-center font-bold text-xs"
-                                        >
-                                            <Plus size={14} sm:size={16} strokeWidth={3} />
-                                        </button>
+                                        
+                                        <div className="flex items-center gap-1 w-full">
+                                            <button
+                                                onClick={() => decreaseFromCart(product)}
+                                                className="flex-1 bg-slate-100 text-slate-700 p-1.5 sm:p-2 rounded-lg active:bg-slate-200 transition-colors flex justify-center"
+                                            >
+                                                <Minus size={14} sm:size={16} strokeWidth={3} />
+                                            </button>
+                                            
+                                            <button
+                                                onClick={() => addToCart(product)}
+                                                className="flex-1 bg-slate-800 text-white p-1.5 sm:p-2 rounded-lg shadow-sm active:bg-slate-950 transition-colors flex justify-center"
+                                            >
+                                                <Plus size={14} sm:size={16} strokeWidth={3} />
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        ))
+                        )})
                     ) : (
                         <div className="col-span-full py-10 text-center text-slate-400 text-sm">
                             No products found.
@@ -190,14 +224,13 @@ const MobilePOS = () => {
                             <p className="text-[10px] text-slate-500 font-medium uppercase tracking-wider">Subtotal</p>
                             <p className="text-xl font-black text-slate-950">৳ {subtotal.toFixed(2)}</p>
                             
-                            {/* ডাইনামিক ওজন প্রদর্শন */}
                             <p className="text-xs text-violet-700 font-bold flex items-center gap-1">
                                 <Weight size={12} /> {totalWeight.toFixed(2)} kg
                             </p>
                         </div>
                     </button>
 
-                    <button onClick={() => setShowCartDrawer(true)} className="bg-purple-700 hover:bg-purple-900 text-white px-6 py-3.5 rounded-2xl font-black shadow-lg shadow-emerald-200 transition-all active:scale-95 tracking-wide">
+                    <button onClick={() => setShowCartDrawer(true)} className="bg-purple-700 hover:bg-purple-900 text-white px-6 py-3.5 rounded-2xl font-black shadow-lg shadow-purple-200 transition-all active:scale-95 tracking-wide">
                         Proceed
                     </button>
                 </div>
@@ -228,7 +261,9 @@ const MobilePOS = () => {
                             {cart.length > 0 ? (
                                 cart.map(item => (
                                     <div key={item.id} className="flex items-center gap-4 bg-slate-50 p-3 rounded-2xl border border-slate-100">
-                                        <img src={item.image} alt={item.name} className="w-16 h-16 rounded-xl object-cover flex-shrink-0" onError={(e) => { e.target.src = 'https://via.placeholder.com/150?text=No+Image'; }} />
+                                        <img src={item.image} alt={item.name} className="w-16 h-16 rounded-xl object-cover flex-shrink-0" 
+                                        // সমস্যা সমাধান ১: লোকাল 'no image.png' ব্যবহার করা হয়েছে
+                                        onError={(e) => { e.target.src = '/images/no image.png'; }} />
                                         <div className="flex-grow">
                                             <h4 className="font-bold text-slate-900 text-sm truncate uppercase">{item.name}</h4>
                                             <p className="text-violet-600 font-extrabold text-xs">৳{item.price}</p>
@@ -258,7 +293,6 @@ const MobilePOS = () => {
                         {/* Cart Bottom Summary */}
                         <div className="mt-6 space-y-4 text-sm border-t border-slate-100 pt-6 flex-shrink-0">
                             
-                            {/* weight */}
                             <div className="flex justify-between text-slate-600 font-medium">
                                 <span className='flex items-center gap-1.5'><Weight size={16}/> Total Weight:</span>
                                 <span className="font-semibold text-slate-900">{totalWeight.toFixed(2)} KG</span>
@@ -275,7 +309,6 @@ const MobilePOS = () => {
                                     type="number"
                                     value={discountPercent}
                                     className="w-20 text-right border border-slate-200 rounded-lg p-2 focus:ring-1 focus:ring-violet-300 outline-none"
-                                    defaultValue="0"
                                     onChange={(e) => setDiscountPercent(parseFloat(e.target.value) || 0)}
                                 />
                             </div>
@@ -295,13 +328,20 @@ const MobilePOS = () => {
                 </div>
             )}
             
-            <style jsx>{`
+            <style jsx="true">{`
                 @keyframes slide-up {
                     from { transform: translateY(100%); }
                     to { transform: translateY(0); }
                 }
                 .animate-slide-up {
                     animation: slide-up 0.3s ease-out;
+                }
+                .no-scrollbar::-webkit-scrollbar {
+                    display: none;
+                }
+                .no-scrollbar {
+                    -ms-overflow-style: none;
+                    scrollbar-width: none;
                 }
             `}</style>
         </div>
